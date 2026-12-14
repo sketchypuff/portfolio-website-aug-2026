@@ -51,6 +51,44 @@ doesn't.
 Card text: company in home metadata style, then the title. In "Other work",
 titles are `muted` or not per the Figma — that flag is data, not a variant.
 
+## Playground (Provisional, home only)
+
+`components/playground.tsx`. The pinned section after "Other work", before
+`SiteFooter`, after davidtheophine.com: 15 `bg-muted` card slots orbit a
+large "Playground" word. Client component; no props. Placeholders until there
+is real playground work (`cards` at the top of the file is the list of slot
+ratios). It sits outside the home `Container` because it spans the viewport.
+Motion spec in [motion.md](motion.md#playground). There is no `/playground`
+page yet, so the word links nowhere and there is no "Explore" button. The
+ring can be dragged to spin and tilt it, and flung.
+
+## FloatingNav (Provisional, home only)
+
+`components/floating-nav.tsx`, after the nav island on davidtheophine.com.
+A pill fixed 24px above the bottom of the screen, rendered last in
+`app/page.tsx`. Client component; no props.
+
+- **Tabs:** Work, Playground, About, Resumé (15px medium words, 14px each
+  side), 44px targets in a 4px inset, 26px radius. Work scrolls to the top
+  and Playground to the open ring (`#playground`); About is a `Link`; Resumé
+  opens `site.resume` in a new tab and ends in a 14px bold
+  `ArrowUpRightIcon` that folds away with its letters. The current tab is `text-foreground` with a
+  filled icon, the others `muted-foreground`. Playground is current while its
+  section crosses the middle of the screen, Work otherwise.
+- **Theme toggle:** after a 1px `foreground/15` rule, a 44px icon button
+  showing the theme it switches *to* (`MoonIcon` on light, `SunIcon` on
+  dark), swapped with `dark:` like `ThemeTextToggle`. Always an icon, so it
+  always has its tooltip.
+- **Collapsed:** after 14px of scrolling down (past 72px) the words become
+  Phosphor icons (`BriefcaseIcon`, `CirclesFourIcon`, `UserIcon`,
+  `FileTextIcon`), and hovering or focusing one shows its name above it.
+  14px of scrolling up brings the words back.
+- **Colour:** `.inverted` `bg-background`, `ring-foreground/10`, `shadow-lg`,
+  so it's dark on a light page and light on a dark one. A masked
+  `backdrop-blur` band (no tint) sits under it.
+
+Motion spec in [motion.md](motion.md#floatingnav).
+
 ## ProfessionPill (Decided)
 
 `components/profession-pill.tsx`. The one-off cycling pill in the home intro.

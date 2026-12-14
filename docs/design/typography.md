@@ -22,7 +22,9 @@ Children inherit; don't restate them.
 
 Hierarchy on home comes from weight and case, not size. Everything is 16px or
 14px. Do not add a larger heading size to the home page — the headline is bold
-16px on purpose, so the work cards are the loudest thing on the page.
+16px on purpose, so the work cards are the loudest thing on the page. The one
+exception is the `Playground` word (`text-[clamp(56px,11vw,120px)]`,
+semibold, `tracking-[-0.04em]`), a display word, not a heading level.
 
 ## Post page (Decided — Figma "Blog", node `1132:2209`)
 

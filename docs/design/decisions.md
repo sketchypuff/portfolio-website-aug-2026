@@ -6,6 +6,27 @@ in `DESIGN.md` to here.
 
 Dates before 2026-09-27 are backfilled from git history and earlier notes.
 
+- **2026-12-14** — The home intro's right-hand nav (Open resumé, About, the
+  theme switch) is removed, from Yash. `FloatingNav` carries all three.
+- **2026-12-14** — The intro's "oh yeah!" gets the animated blue gradient
+  from `main`'s brutalist home (`.oh-yeah`), from Yash. A deliberate
+  exception to "the only hue is link blue": it's decoration, not a link.
+- **2026-12-14** — Home gets a floating nav island at the bottom of the
+  screen (`FloatingNav`), after the one on davidtheophine.com: words that
+  fold into icons on scroll. From Yash. Its menu (a panel with a theme
+  switch) was built, then removed the same day at Yash's request: Resumé is
+  a tab and the light / dark toggle an icon in the bar instead. Its links are `muted-foreground` / `foreground`,
+  not link blue, like the footer's: they're navigation chrome, not links
+  in text. Their sliders and colour-picker views were left out. The header
+  nav stays.
+- **2026-12-14** — Home gets a pinned "Playground" section after "Other
+  work": cards orbiting a large word that sharpens in letter by letter,
+  after the playground section on davidtheophine.com. From Yash. The only
+  type above 16px on home (see `typography.md`). Its own code, with placeholder
+  cards and none of that site's images or copy. The ring is a tilted 3D ring
+  that can be dragged, tilted and flung, matching that site's behaviour
+  and numbers (from Yash, same day). The "Explore" button and the footer
+  lifting over the section were left out.
 - **2026-11-11** — No skeuomorphic buttons: the header keeps its text links
   and the bordered profession pill. Prototyped a glossy button (gradient body
   lifted toward white at the top, 1px inner top highlight, crisp darker ring,

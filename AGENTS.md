@@ -125,7 +125,7 @@ so it cannot drift.
 ### Adding a page
 
 A new route needs, besides the page itself: an entry in `app/sitemap.ts`
-(listed by hand), a link from somewhere (the home nav in `app/page.tsx` is
+(listed by hand), a link from somewhere (home's `FloatingNav` is
 hand-written), and `npx next typegen`. There is no global header or footer —
 each page carries its own navigation, like home, until a shared one is
 designed.
@@ -147,10 +147,10 @@ Every motion component early-returns a static version under
 
 - Server Components by default. `"use client"` only where there is state,
   an event handler, or a hook — currently the theme toggle, motion
-  components, `NoidaTime`, `ProfessionPill`, and `CustomCursor`.
+  components, `NoidaTime`, `ProfessionPill`, `CustomCursor`, `Playground`, and `FloatingNav`.
 - There is no global header or footer. `app/layout.tsx` renders only the page
-  (inside `PageTransition`); home carries its own nav and renders
-  `SiteFooter` itself.
+  (inside `PageTransition`); home carries its own nav (`FloatingNav`) and
+  renders `SiteFooter` itself.
 - Icons come from Phosphor (`@phosphor-icons/react`; `/ssr` in Server
   Components). There is no custom icon set; don't add SVGs to `public/`
   for icons Phosphor already has.

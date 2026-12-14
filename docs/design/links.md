@@ -6,7 +6,7 @@ is a design decision, not an improvisation — record it here first.
 ```
 Is it inside running text in an MDX entry?
  └── Yes → prose link — underlined, inherits text color
-Is it standalone navigation (the intro nav, the link beside a SectionLabel)?
+Is it standalone navigation (the link beside a SectionLabel)?
  └── Yes → <TextLink> — blue, trailing icon
 Is it an item in a list or a whole row that links out?
  └── Yes → quiet link — foreground, dims to muted on hover
@@ -39,8 +39,10 @@ Absolute URLs open in a new tab automatically; site paths use `next/link`.
 
 ## ThemeTextToggle (Decided)
 
-`components/theme-toggle.tsx`. The home nav's theme switch, under About, and
-the only theme control on the site. A button, not a link, but styled exactly
+`components/theme-toggle.tsx`. It was the home intro nav's theme switch,
+under About; that nav was removed on 2026-12-14 and home's theme control is now
+the icon in `FloatingNav`. It stays as a component (the `/design` style guide
+shows it) for a page that needs a text theme switch. A button, not a link, but styled exactly
 like `TextLink` (blue, 24px trailing icon, 70% on hover) so the nav reads as
 one set of controls. The label names the theme it switches *to* ("Dark mode"
 / "Light mode"), and label and icon swap with `dark:` classes so the first

@@ -5,16 +5,15 @@ import {
   CrownIcon,
   HandHeartIcon,
   PenNibIcon,
-  SmileyXEyesIcon,
 } from "@phosphor-icons/react/ssr";
 import { SiteFooter } from "@/components/site-footer";
 import { ProfessionPill } from "@/components/profession-pill";
-import { ThemeTextToggle } from "@/components/theme-toggle";
 import { SectionLabel } from "@/components/section-label";
 import { TextLink } from "@/components/text-link";
 import { WorkCard, WorkStrip } from "@/components/work-strip";
+import { Playground } from "@/components/playground";
+import { FloatingNav } from "@/components/floating-nav";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
-import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 // Hardcoded from the Figma "Home" frame until these have real entries in
@@ -124,7 +123,8 @@ export default function HomePage() {
             </div>
             <div className="text-muted-foreground max-w-[436px] space-y-[1lh]">
               <p>
-                Currently, I make agentic AI experiences feel oh yeah! at Microsoft. Previously,
+                Currently, I make agentic AI experiences feel{" "}
+                <em className="oh-yeah whitespace-nowrap">oh yeah!</em> at Microsoft. Previously,
                 I’ve worked at Adobe, Postman and Samsung.
               </p>
               <p>
@@ -133,16 +133,6 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-
-          <nav aria-label="Main" className="flex flex-col items-start gap-0.5 sm:items-end">
-            <TextLink href={site.resume} icon={ArrowUpRightIcon}>
-              Open resumé
-            </TextLink>
-            <TextLink href="/about" icon={SmileyXEyesIcon}>
-              About
-            </TextLink>
-            <ThemeTextToggle />
-          </nav>
         </Reveal>
 
         <section className="flex flex-col gap-8">
@@ -205,9 +195,10 @@ export default function HomePage() {
             ))}
           </WorkStrip>
         </section>
-
       </Container>
+      <Playground />
       <SiteFooter />
+      <FloatingNav />
     </div>
   );
 }

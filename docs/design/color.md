@@ -17,7 +17,10 @@ Source: `app/globals.css`. Light values live on `:root`, dark values on
 | **Browser default** | text selection, caret, scrollbars | Unstyled |
 
 The whole ramp has zero chroma — pure gray — so the only hues on the site are
-`link` and, for a confirmed action only, `success`. Replacing the grays with Figma values is a change to `globals.css`
+`link` and, for a confirmed action only, `success`. The one exception is the "oh yeah!" in the home
+intro (`.oh-yeah` in `globals.css`, taken from `main`'s brutalist home): italic, filled
+with a looping blue OKLCH gradient (hues 225 → 266 → 285 → 245, 4s linear,
+lightness 0.6 light / 0.78 dark, static under reduced motion). Replacing the grays with Figma values is a change to `globals.css`
 only; nothing else hardcodes them.
 
 ## Blue scale (primitives)
