@@ -151,7 +151,7 @@ export default async function PostPage(props: PageProps<"/blog/[slug]">) {
               <div className="border-border grid gap-y-5 border-t border-dashed pt-[14px] min-[810px]:grid-cols-2">
                 <h2
                   id={`${section.id}-heading`}
-                  className="text-muted-foreground min-[810px]:pr-[14px]"
+                  className="text-link min-[810px]:pr-[14px]"
                 >
                   {section.label}
                 </h2>

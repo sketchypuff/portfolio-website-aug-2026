@@ -223,3 +223,11 @@ Dates before 2026-09-27 are backfilled from git history and earlier notes.
     **Cascade** (staggered block entrance, kept to the last round) — no
     continuity: the outgoing page vanishes in a hard cut.
 
+## 2026-11-26
+
+- **Case study and blog section labels in accent blue** — the `h2` labels in
+  the left half of each section row are `text-link` instead of
+  `muted-foreground`, at Yash's request. A deliberate exception to "blue is
+  for links": they mark where a section starts and don't link anywhere.
+  The site's usual `link` values: `#2148f9` light, `#8ca9ef` dark. Keeping
+  `#2148f9` in dark mode was tried and reverted (about 3:1 on the dark page).

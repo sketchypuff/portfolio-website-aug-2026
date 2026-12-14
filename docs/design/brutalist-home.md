@@ -124,7 +124,7 @@ tokens, type, `Grain`, and `SquareCursor` as home.
   width, 1px apart. Changed from a 4:3 `object-cover` crop on 2026-11-18 so
   annotated screenshots aren't clipped.
 - **Section row:** 14px above, then a 1px dashed `border` rule and 14px
-  padding; label (`muted-foreground`) in the left half, text in the right half
+  padding; label (`text-link`: `#2148f9` light, `#8ca9ef` dark) in the left half, text in the right half
   at max 480px, paragraphs a blank line (20px) apart. Below 810px the label
   stacks above the text.
 - **`CaseLightbox`** (`components/brutalist/case-lightbox.tsx`) — every case
@@ -167,8 +167,8 @@ no footer.
   `github-slugger`, as rehype-slug's do.
 - **Sections:** text before the first `##` is Intro; each `##` is a section
   row like the case study's (14px above, 1px dashed rule, 14px padding,
-  muted label in the left half, text in the right half at max 480px; label
-  stacks above the text below 810px). Unlike the case study, figures stay
+  `text-link` label in the left half, text in the right half at max 480px;
+  label stacks above the text below 810px). Unlike the case study, figures stay
   where they are in the text and span both halves.
 - **Prose:** 20px (a blank line) between blocks; `h3` muted with 14px above;
   lists keep muted markers; blockquote is a 1px left rule, 14px in, muted;

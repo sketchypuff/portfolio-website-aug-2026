@@ -168,7 +168,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
             <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`} className="flex flex-col gap-px">
               <div className="pt-[14px]">
                 <div className="border-border grid gap-[14px] border-t border-dashed py-[14px] min-[810px]:grid-cols-2 min-[810px]:gap-0">
-                  <h2 id={`${section.id}-heading`} className="text-muted-foreground">
+                  <h2 id={`${section.id}-heading`} className="text-link">
                     {section.label}
                   </h2>
                   <div className="max-w-[480px]">
