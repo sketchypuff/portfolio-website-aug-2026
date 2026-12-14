@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { ArrowRightIcon } from "@phosphor-icons/react";
 import { useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -22,8 +24,16 @@ const CARD_HEIGHT = 240;
 /** Resting tilt, in degrees: negative tips the back of the ring up the screen. */
 const TILT = -58;
 const MAX_TILT = 70;
-/** Room kept clear above and below the ring, and at the sides. */
-const ROOM_Y = 72;
+/** Room kept clear above the ring, below it, and at the sides. The bottom
+ * room holds the "Explore" pill (CTA_BOTTOM up, 44px tall) clear of the cards
+ * and above FloatingNav. */
+const ROOM_TOP = 72;
+const CTA_BOTTOM = 96;
+/** Clear space between the nearest card and the top of the pill. */
+const CTA_GAP = 40;
+const ROOM_BOTTOM = CTA_BOTTOM + 44 + CTA_GAP;
+/** How far the ring's centre sits above the middle of the view, so the two rooms differ. */
+const CENTRE_SHIFT = (ROOM_BOTTOM - ROOM_TOP) / 2;
 const ROOM_X = 16;
 const MIN_FIT = 0.2;
 const MAX_FIT = 2;
@@ -77,7 +87,10 @@ function fitFor(tiltDeg: number, width: number, height: number) {
     up = Math.max(up, -p.y + halfH);
     down = Math.max(down, p.y + halfH);
   }
-  return clamp(Math.min((width / 2 - ROOM_X) / side, (height - 2 * ROOM_Y) / (up + down)), MIN_FIT, MAX_FIT);
+  // The near side is drawn larger, so the ring reaches further down than up:
+  // fit each half to its own room rather than the total to the total.
+  const half = (height - ROOM_TOP - ROOM_BOTTOM) / 2;
+  return clamp(Math.min((width / 2 - ROOM_X) / side, half / up, half / down), MIN_FIT, MAX_FIT);
 }
 
 type Press = {
@@ -106,7 +119,11 @@ type Press = {
  * to the drift. On touch, a mostly vertical swipe scrolls the page instead.
  *
  * Under reduced motion the section is one screen tall, not pinned, and the
- * ring is drawn open and still, with the word already in. Dragging still
+ * ring is drawn open and still, with the word already in.
+ *
+ * Below the ring, an "Explore the Playground" pill blurs and rises in once the
+ * ring is open (always shown under reduced motion). It is a sibling of the
+ * drag surface, so pressing it never starts a drag. Dragging still
  * turns and tilts it, without the fling.
  */
 export function Playground() {
@@ -118,6 +135,7 @@ export function Playground() {
   const wordRef = useRef<HTMLHeadingElement>(null);
   const [wordIn, setWordIn] = useState(false);
   const [live, setLive] = useState(false);
+  const [ctaIn, setCtaIn] = useState(false);
   const [dragging, setDragging] = useState(false);
 
   // Ring state lives in refs: it changes every frame and only the DOM reads it.
@@ -140,6 +158,7 @@ export function Playground() {
   useMotionValueEvent(scrollYProgress, "change", (p) => {
     setWordIn(p > 0.55);
     setLive(p > 0.7); // the ring is ~90% open here
+    setCtaIn(p > 0.78); // once the ring is open and the word is in
   });
 
   useEffect(() => {
@@ -325,7 +344,11 @@ export function Playground() {
         >
           {/* Cards and word share one stacking context, so near cards (z-index
               above 500) pass in front of the word and far ones behind it. */}
-          <div ref={centreRef} className="absolute top-1/2 left-1/2 isolate size-0">
+          <div
+            ref={centreRef}
+            style={{ top: `calc(50% - ${CENTRE_SHIFT}px)` }}
+            className="absolute left-1/2 isolate size-0"
+          >
             {cards.map((ratio, i) => (
               <div
                 key={i}
@@ -358,6 +381,24 @@ export function Playground() {
             </h2>
           </div>
         </div>
+        <Link
+          href="/playground"
+          style={{ bottom: CTA_BOTTOM }}
+          // Hidden until the ring opens, but a keyboard user tabbing to it still sees it.
+          className={cn(
+            "group/cta bg-foreground/[0.06] hover:bg-foreground/10 focus-visible:ring-ring absolute left-1/2 flex h-11 -translate-x-1/2 items-center gap-2 rounded-full pr-[18px] pl-5 text-[15px] leading-5 font-medium tracking-[-0.01em] whitespace-nowrap focus-visible:ring-2 focus-visible:outline-none active:scale-[0.96]",
+            "transition-[opacity,translate,filter,scale,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+            ctaIn || reduced
+              ? "translate-y-0 opacity-100 blur-none"
+              : "pointer-events-none translate-y-2 opacity-0 blur-[4px] focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100 focus-visible:blur-none",
+          )}
+        >
+          Explore the Playground
+          <ArrowRightIcon
+            aria-hidden
+            className="size-3.5 shrink-0 transition-transform duration-150 ease-out group-hover/cta:translate-x-0.5 motion-reduce:transition-none"
+          />
+        </Link>
       </div>
     </section>
   );

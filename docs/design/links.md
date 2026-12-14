@@ -61,10 +61,12 @@ a copy button (`CopyEmail`) wearing the same treatment, not a `mailto:` link.
 **Icon-only circles** (the post page back link): an `IconCircle` inside a
 `Link` with an `aria-label`, dimming to `opacity-70` on hover.
 
-**Linked rows** (derived from the rules above, not yet in Figma): when a row
-links somewhere, the whole row is one `<a>` with `group`, the foreground text
-gets `group-hover:text-muted-foreground transition-colors`, and muted text
-stays muted. The row's border stays on the `RevealItem`, not the link. Focus
+**Linked rows** (Decided 2026-12-14, from Yash): when a row links somewhere,
+the whole row is one `<a>` with `group`. On hover the row fills with a
+`bg-muted` panel (`hover:bg-muted rounded-xl transition-colors`, the same grey
+as the `WorkStrip` stepper's selected pill), widened with `-mx-3 px-3` so the
+text stays on the column edge, and an `ArrowUpRightIcon` (`size-4`) fades in
+in front of the title. Text colors don't change. Rows have no dividers. Focus
 treatment is in [components.md](components.md#focus).
 
 ## Prose link (Provisional — not in the Figma frame)

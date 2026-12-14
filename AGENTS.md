@@ -187,8 +187,9 @@ directory.
 The home page (`app/page.tsx`) is built from the Figma "Home" frame. Its
 project cards and writing rows are hardcoded arrays for now. A writing row
 links to its post once the post exists in `content/posts/` (set `href`); the
-rest, and the project cards, are not linked yet. Its `/about` and `/blog`
-links point at pages that don't exist yet, so they hit Next's default 404
+rest, and the project cards, are not linked yet. Its `/about`, `/blog` and
+`/playground` (the Playground's Explore button) links point at pages that
+don't exist yet, so they hit Next's default 404
 until those pages are rebuilt. The infrastructure below the pages is real
 and tested.
 

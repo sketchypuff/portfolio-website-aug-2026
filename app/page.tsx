@@ -7,7 +7,6 @@ import {
   PenNibIcon,
 } from "@phosphor-icons/react/ssr";
 import { SiteFooter } from "@/components/site-footer";
-import { ProfessionPill } from "@/components/profession-pill";
 import { SectionLabel } from "@/components/section-label";
 import { TextLink } from "@/components/text-link";
 import { WorkCard, WorkStrip } from "@/components/work-strip";
@@ -34,7 +33,7 @@ const selectedWork = [
 ];
 
 // `muted` mirrors the design: the first three titles are dimmed, the last two are not.
-const otherWork = [
+const archive = [
   {
     title:
       "Design domain-based (accounting, marketing etc.) skill driven experiences for Excel and Powerpoint agent mode",
@@ -100,7 +99,15 @@ function WritingRowContent({ date, title, linked }: { date: string; title: strin
       <time dateTime={date} className="text-muted-foreground shrink-0 font-mono text-sm uppercase">
         {formatDay(new Date(date))}
       </time>
-      <p className={cn("sm:text-right", linked && "group-hover:text-muted-foreground transition-colors")}>
+      <p className="sm:text-right">
+        {/* Shown on hover, in front of the title. sm+ only: below that the title is
+            left-aligned and there's no hover, so a hidden icon would only indent it. */}
+        {linked && (
+          <ArrowUpRightIcon
+            aria-hidden
+            className="mr-2 hidden size-4 align-[-2px] opacity-0 transition-opacity group-hover:opacity-100 sm:inline motion-reduce:transition-none"
+          />
+        )}
         {title}
       </p>
     </>
@@ -111,28 +118,16 @@ export default function HomePage() {
   return (
     <div className="@container overflow-x-clip">
       <Container size="home" className="flex flex-col gap-20 pt-14 pb-20 text-base leading-snug font-medium">
-        <Reveal as="header" className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex flex-col gap-4">
-            {/* The paragraph keeps the Figma 436px measure; this row may run wider so
-                every pill label fits beside the headline. Below md there isn't room
-                for the longest one, so the pill always takes its own line there
-                rather than jumping between lines as it cycles. */}
-            <div className="flex flex-col items-start gap-2 md:flex-row md:items-center">
-              <h1 className="font-bold md:whitespace-nowrap">Hi! I’m Yash, your neighbourhood</h1>
-              <ProfessionPill />
-            </div>
-            <div className="text-muted-foreground max-w-[436px] space-y-[1lh]">
-              <p>
-                Currently, I make agentic AI experiences feel{" "}
-                <em className="oh-yeah whitespace-nowrap">oh yeah!</em> at Microsoft. Previously,
-                I’ve worked at Adobe, Postman and Samsung.
-              </p>
-              <p>
-                I believe all software should be opinionated and delightful to use in order to be
-                called usable.
-              </p>
-            </div>
-          </div>
+        <Reveal as="header" className="text-xl leading-[1.3] tracking-[-0.034em]">
+          <h1>Hi, I’m Yash Shenai!</h1>
+          <p className="text-muted-foreground">
+            Product Designer 2 at Microsoft
+            <br />
+            Previously at Adobe, Postman and Samsung
+            <br />
+            Making AI experiences feel <em className="oh-yeah whitespace-nowrap">oh yeah</em> for
+            mobile users
+          </p>
         </Reveal>
 
         <section className="flex flex-col gap-8">
@@ -150,9 +145,14 @@ export default function HomePage() {
             ))}
           </WorkStrip>
         </section>
+      </Container>
 
+      {/* Full-bleed, so it sits between two home columns rather than inside one. */}
+      <Playground />
+
+      <Container size="home" className="flex flex-col gap-20 pt-20 pb-20 text-base leading-snug font-medium">
         <section className="flex flex-col gap-8">
-          <Reveal className="flex items-start justify-between gap-4">
+          <Reveal className="border-border flex items-start justify-between gap-4 border-b-[0.5px] pb-3">
             <SectionLabel icon={PenNibIcon}>Writing</SectionLabel>
             <TextLink href="/blog" icon={ArrowUpRightIcon}>
               Open blog
@@ -160,14 +160,14 @@ export default function HomePage() {
           </Reveal>
           <RevealGroup as="ul">
             {writing.toSorted((a, b) => b.date.localeCompare(a.date)).map((post) => (
-              <RevealItem as="li" key={post.title} className="border-foreground/50 border-b-[0.5px]">
+              <RevealItem as="li" key={post.title}>
                 {post.href ? (
                   <Link
                     href={post.href}
                     data-cursor-text="Read"
                     className={cn(
                       writingRow,
-                      "group focus-visible:ring-ring -mx-3 rounded-lg px-3 focus-visible:ring-2 focus-visible:outline-none",
+                      "group hover:bg-muted focus-visible:ring-ring -mx-3 rounded-xl px-3 transition-colors focus-visible:ring-2 focus-visible:outline-none motion-reduce:transition-none",
                     )}
                   >
                     <WritingRowContent date={post.date} title={post.title} linked />
@@ -184,11 +184,11 @@ export default function HomePage() {
 
         <section className="flex flex-col gap-8">
           <WorkStrip
-            heading={<SectionLabel icon={HandHeartIcon}>Other work</SectionLabel>}
-            name="Other work"
-            labels={otherWork.map((item) => item.title)}
+            heading={<SectionLabel icon={HandHeartIcon}>Archive</SectionLabel>}
+            name="Archive"
+            labels={archive.map((item) => item.title)}
           >
-            {otherWork.map((item, i) => (
+            {archive.map((item, i) => (
               <WorkCard key={i}>
                 <p className={cn(item.muted && "text-muted-foreground")}>{item.title}</p>
               </WorkCard>
@@ -196,7 +196,6 @@ export default function HomePage() {
           </WorkStrip>
         </section>
       </Container>
-      <Playground />
       <SiteFooter />
       <FloatingNav />
     </div>

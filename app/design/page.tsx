@@ -123,8 +123,13 @@ export default function DesignPage() {
 
       <Section title="Typography" source="app/page.tsx · Decided">
         <div className="space-y-6 text-base leading-snug font-medium">
-          <Specimen label="Headline · font-bold, 16px">
-            <p className="font-bold">Hi! I’m Yash, your neighbourhood</p>
+          <Specimen label="Intro main line · 20px medium, leading-[1.3], tracking-[-0.034em]">
+            <p className="text-xl leading-[1.3] tracking-[-0.034em]">Hi, I’m Yash Shenai!</p>
+          </Specimen>
+          <Specimen label="Intro sublines · same, text-muted-foreground">
+            <p className="text-muted-foreground text-xl leading-[1.3] tracking-[-0.034em]">
+              Previously at Adobe, Postman and Samsung
+            </p>
           </Specimen>
           <Specimen label="Body · inherited 16px medium, leading-snug">
             <p>Design domain-based skill driven experiences for Excel and PowerPoint.</p>
@@ -189,13 +194,13 @@ export default function DesignPage() {
             <CopyEmail />
           </Specimen>
           <Specimen label="WorkStrip + WorkCard · scrolls sideways">
-            <WorkStrip heading={<SectionLabel icon={CrownIcon}>Selected work</SectionLabel>} name="Specimen" dimOnHover labels={["Work card with company", "Other work card"]}>
+            <WorkStrip heading={<SectionLabel icon={CrownIcon}>Selected work</SectionLabel>} name="Specimen" dimOnHover labels={["Work card with company", "Archive card"]}>
               <WorkCard>
                 <p className="text-muted-foreground font-mono text-sm uppercase">Company</p>
                 <p className="mt-1">A work card with a company line and a title </p>
               </WorkCard>
               <WorkCard>
-                <p className="text-muted-foreground">An “Other work” card, title only and muted</p>
+                <p className="text-muted-foreground">An “Archive” card, title only and muted</p>
               </WorkCard>
             </WorkStrip>
           </Specimen>

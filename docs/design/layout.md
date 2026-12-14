@@ -33,9 +33,12 @@ Inside a page, `max-w-*` on a text block to hold a measure is fine
 ## Vertical rhythm (Decided, from home)
 
 - Sections `gap-20` (80px) apart.
-- Section label → its content: `gap-8` (32px).
+- Section header row (the `SectionLabel` plus whatever sits at its right):
+  `pb-3` and a 0.5px `border-border` hairline under it, the full width of the
+  row. Then `gap-8` (32px) to the content.
 - Page padding: `pt-14 pb-16`.
-- Row lists: `py-3` per row, 0.5px hairline between rows.
+- Row lists: `py-3` per row, no dividers (linked rows show a `bg-muted`
+  panel on hover instead).
 - Card text below its image: `mt-5`.
 - Post page (Figma "Blog"): back link `pt-10`, header `mt-4` below it, 80px
   (`mt-20` / `my-20`) between the header, body sections and figures, 24px

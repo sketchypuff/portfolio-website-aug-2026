@@ -5,7 +5,8 @@ import { NoidaTime } from "@/components/noida-time";
 import { Reveal } from "@/components/motion/reveal";
 import { site } from "@/lib/site";
 
-const quietLink = "text-muted-foreground hover:text-foreground transition-colors";
+// The links are sans and in normal case, against the mono uppercase labels.
+const quietLink = "text-muted-foreground hover:text-foreground font-sans normal-case transition-colors";
 
 const pages = [
   { label: "Work", href: "/" },
@@ -26,7 +27,8 @@ function Column({ label, children }: { label: string; children: React.ReactNode 
 
 /**
  * Full-bleed footer band, after emmiwu.com: a clock column, then "Say hi" and
- * "Page" link columns, all mono uppercase. `inverted` gives the band the other
+ * "Page" link columns. The clock and column labels are mono uppercase; the
+ * links are sans in normal case. `inverted` gives the band the other
  * theme's tokens, so it is dark on a light page and light on a dark one,
  * without a single raw color.
  */
@@ -38,8 +40,7 @@ export function SiteFooter() {
           <NoidaTime />
           <Column label="Say hi">
             <li>
-              {/* Preflight resets text-transform on buttons, so restate it. */}
-              <CopyEmail className={`${quietLink} uppercase`} />
+              <CopyEmail className={quietLink} />
             </li>
             <li>
               <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" className={quietLink}>

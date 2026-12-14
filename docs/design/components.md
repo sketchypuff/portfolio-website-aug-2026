@@ -11,14 +11,22 @@ Links (`TextLink`, `ThemeTextToggle`, and the other link treatments) are in [lin
 
 ## SectionLabel (Decided)
 
-`components/section-label.tsx`. Heading for a home-page section: mono,
-semibold, uppercase, with a trailing 24px Phosphor icon. Renders an `h2`.
+`components/section-label.tsx`. Heading for a home-page section: sans,
+20px medium (`text-xl leading-[1.3] font-medium tracking-[-0.034em]`), the
+same size and weight as the intro's main line, in sentence case as written ("Selected work"), with a trailing
+24px Phosphor icon — about 1.2× the text, so the icon sits with the words
+instead of dwarfing them. Renders an `h2`.
+
+Its row — the label and anything beside it (the stepper in `WorkStrip`, the
+"Open blog" link) — carries `border-border border-b-[0.5px] pb-3`: a faint
+hairline across the row. The hairline is on the row, not in `SectionLabel`, so
+it spans the whole width. A new section row adds the same classes.
 
 Use it for every home section heading. Footer columns don't use it: their
-labels are plain mono text with no icon (see `SiteFooter`).
+labels are plain mono uppercase text with no icon (see `SiteFooter`).
 
 Icon picks so far: `CrownIcon` (Selected work), `PenNibIcon` (Writing),
-`HandHeartIcon` (Other work). Pick icons with
+`HandHeartIcon` (Archive). Pick icons with
 character — these are chosen for personality, not literal meaning.
 
 ```tsx
@@ -26,7 +34,7 @@ character — these are chosen for personality, not literal meaning.
 <SectionLabel icon={PenNibIcon}>Writing</SectionLabel>
 
 // Incorrect — rebuilt by hand, loses the h2 and the icon size
-<p className="font-mono text-sm uppercase">Writing</p>
+<p className="text-xl font-medium">Writing</p>
 ```
 
 ## WorkStrip + WorkCard (Decided, home only)
@@ -45,22 +53,36 @@ assumes it sits in `Container size="home"`.
 `dimOnHover` (optional): while a card is hovered, every other card fades
 to `opacity-50`, telling the hovered one apart. Keyed on a hovered `li`, so
 the gaps don't dim anything; un-dimming waits 100ms so crossing a gap
-doesn't flash. Hovering devices only. "Selected work" sets it; "Other work"
+doesn't flash. Hovering devices only. "Selected work" sets it; "Archive"
 doesn't.
 
-Card text: company in home metadata style, then the title. In "Other work",
+Card text: company in home metadata style, then the title. In "Archive",
 titles are `muted` or not per the Figma — that flag is data, not a variant.
 
 ## Playground (Provisional, home only)
 
-`components/playground.tsx`. The pinned section after "Other work", before
-`SiteFooter`, after davidtheophine.com: 15 `bg-muted` card slots orbit a
+`components/playground.tsx`. The pinned section between "Selected work" and
+"Writing", after davidtheophine.com: 15 `bg-muted` card slots orbit a
 large "Playground" word. Client component; no props. Placeholders until there
 is real playground work (`cards` at the top of the file is the list of slot
-ratios). It sits outside the home `Container` because it spans the viewport.
-Motion spec in [motion.md](motion.md#playground). There is no `/playground`
-page yet, so the word links nowhere and there is no "Explore" button. The
-ring can be dragged to spin and tilt it, and flung.
+ratios). It spans the viewport, so home is two `Container`s with
+the Playground between them: the first (intro, Selected work) ends `pb-20`,
+the second (Writing, Archive) starts `pt-20`, keeping the 80px section gap on
+both sides.
+Motion spec in [motion.md](motion.md#playground). The ring can be dragged to
+spin and tilt it, and flung. The word itself links nowhere.
+
+**Explore button**, after the one on davidtheophine.com: an "Explore the
+Playground" pill with a Phosphor `ArrowRightIcon` (`size-3.5`), linking to
+`/playground` — which doesn't exist yet, so it hits the 404 like `/about`.
+`bg-foreground/[0.06]`, `hover:bg-foreground/10`, `rounded-full`, `h-11`,
+`pl-5 pr-[18px]`, `gap-2`, 15px medium with `tracking-[-0.01em]` (the
+`FloatingNav` tab type). Centred, 96px above the bottom of the pinned view, so
+it sits between the ring and `FloatingNav`; the ring's fit keeps 180px clear
+below it (72px above), so there is always 40px between the nearest card and
+the pill. It's a sibling of the drag surface, so
+pressing it never starts a drag. On hover the fill deepens and the arrow
+nudges 2px right; press scales to 0.96.
 
 ## FloatingNav (Provisional, home only)
 
@@ -91,7 +113,10 @@ Motion spec in [motion.md](motion.md#floatingnav).
 
 ## ProfessionPill (Decided)
 
-`components/profession-pill.tsx`. The one-off cycling pill in the home intro.
+`components/profession-pill.tsx`. The one-off cycling pill that was in the home
+intro. **Not on any page since 2026-12-14** (removed from home, from Yash);
+kept because `/design` shows it and `motion.md` uses it as the reference for
+label swaps and press feedback.
 Not a general pill or badge — don't reuse it or copy its styling for tags.
 After the first full lap of five it shows one extra label, "that’s all of
 me" (winking smiley), then wraps to "product designer"; later laps skip it.
@@ -153,8 +178,9 @@ empty, and it renders nothing when both are missing.
 ## Home writing rows
 
 Inline in `app/page.tsx`: date left (home metadata style), title right,
-`border-b-[0.5px] border-foreground/50` hairline on the `li`, `py-3` on the
-row. A row with an `href` is one `Link` (the linked-row pattern in
+`py-3` on the row, no dividers. Linked rows get the `bg-muted` hover panel and
+arrow (see linked rows in [links.md](links.md)); the arrow is `sm`+ only,
+because below that the title is left-aligned and there's no hover. A row with an `href` is one `Link` (the linked-row pattern in
 [links.md](links.md)); rows without one stay plain text until their post
 exists. Use this row, not a new one, for any dated list on the home page.
 Linked rows carry `data-cursor-text="Read"` for the `CustomCursor` label.
@@ -192,11 +218,12 @@ lowercase `10:25pm`, plus a muted guess at what Yash is doing, from the
 
 ## SiteFooter (Decided)
 
-`components/site-footer.tsx`. A full-bleed band after the home `Container`,
+`components/site-footer.tsx`. A full-bleed band after the last home `Container`,
 modelled on emmiwu.com's footer: three columns at `sm` (one stacked column
 below) inside `Container size="home"` — `NoidaTime`, then "Say hi" (Email,
-LinkedIn, Resumé) and "Page" (Work, Writing, About) as labelled `nav`s. All
-mono `text-sm` uppercase. Labels are foreground; links are muted and go to
+LinkedIn, Resumé) and "Page" (Work, Writing, About) as labelled `nav`s, all
+`text-sm`. The clock and the column labels are mono uppercase; the links are
+sans (`font-sans normal-case`), capitalised as written. Labels are foreground; links are muted and go to
 foreground on hover (the quiet link, inverted — see
 [links.md](links.md#quiet-link-decided)).
 

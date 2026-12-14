@@ -61,7 +61,7 @@ only one, so it breaks in the other theme.
 | `text-foreground` | `0.145` | `0.985` | all default text (inherited from `body`); prose `strong` |
 | `text-muted-foreground` | `0.556` | `0.708` | secondary text: intro paragraph, metadata, company names, dimmed titles, post subtitle, prose list numbers and bullets, figure captions, blockquotes; quiet-link hover |
 | `bg-muted` | `0.97` | `0.269` | empty image slots (`WorkCard`), image placeholders (`Figure`, `Gallery`), `IconCircle`, inline `code`, `pre` |
-| `border-border` | `0.922` | white 10% | default for every border (set on `*` in `globals.css`); `ProfessionPill`, prose `blockquote`, `hr`, table cells |
+| `border-border` | `0.922` | white 10% | default for every border (set on `*` in `globals.css`); home section header hairlines; `ProfessionPill`, prose `blockquote`, `hr`, table cells |
 | `ring` (via `outline-ring/50`) | `0.708` | `0.556` | the focus outline on every element (set on `*` in `globals.css`) |
 | `text-link` | `var(--blue-600)` = `#2148f9` | `var(--blue-300)` = `#8ca9ef` | `TextLink`, `ThemeTextToggle`, the `ProfessionPill` icon, `CustomCursor` |
 | `bg-success` / `text-success-foreground` | `0.52 0.14 150` / `0.985` (4.95:1) | `0.8 0.15 150` / `0.145` (11.2:1) | the `CopyEmail` tooltip once copied — nothing else |
@@ -77,7 +77,7 @@ white so it reads on any dark surface.
 | File | Tokens |
 | --- | --- |
 | `app/globals.css`, `app/layout.tsx` | `background`, `foreground`, `border`, `ring/50` (global defaults) |
-| `app/page.tsx` | `muted-foreground` (intro, metadata, dimmed titles, quiet-link hover), `foreground/50` (row hairline) |
+| `app/page.tsx` | `muted-foreground` (intro, metadata, dimmed titles, quiet-link hover), `muted` (writing-row hover panel) |
 | `components/text-link.tsx`, `components/theme-toggle.tsx` | `link` |
 | `components/ui/tooltip.tsx`, `components/copy-email.tsx` | `foreground` / `background` (tooltip); `success` / `success-foreground` (copied) |
 | `components/profession-pill.tsx` | `background`, `border`, `shadow-xs`, `link` (icon) |
@@ -107,8 +107,8 @@ else is a new token decision — add it to `globals.css` and this table instead.
 
 | Combination | Where | Why |
 | --- | --- | --- |
-| `border-foreground/50` + `border-b-[0.5px]` | home writing rows | Figma hairline |
 | `decoration-muted-foreground/40` | prose links | underline quieter than text |
+| `bg-foreground/[0.06]`, `hover:bg-foreground/10` | Playground "Explore" pill | a translucent fill that reads over the ring in both themes, after davidtheophine.com |
 | `outline-ring/50` | every element, `globals.css` | shadcn default focus outline |
 | `border-destructive/40` | `MdxError` | error box |
 

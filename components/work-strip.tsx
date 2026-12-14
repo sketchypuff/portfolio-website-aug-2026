@@ -117,7 +117,7 @@ export function WorkStrip({
 
   return (
     <div className="flex flex-col gap-8">
-      <Reveal className="flex items-center justify-between gap-4">
+      <Reveal className="border-border flex items-center justify-between gap-4 border-b-[0.5px] pb-3">
         {heading}
         {/* -mr-[7px] puts the pill's right edge, not the button's, on the column edge. */}
         <div role="group" aria-label={name} className="relative -mr-[7px]">

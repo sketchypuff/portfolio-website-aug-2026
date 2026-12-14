@@ -82,7 +82,10 @@ to its end meeting it (1).
 
 - **Ring:** 15 cards on a 3D ring (600 × 300px, perspective 1800px, tilted
   -58° so the far side sits up the screen), scaled to fit the viewport with
-  72px clear above and below. Far cards dim to 62% unless tilt brings them back.
+  72px clear above and 180px below (the Explore button plus 40px clear
+  above it); the ring's centre sits 54px above the middle of the view to
+  match. The near side is drawn larger, so each half of the ring is fitted
+  to its own room, not the whole ring to the total. Far cards dim to 62% unless tilt brings them back.
 - **Open:** between 0.25 and 0.75 (ease-out cubic) the ring spreads from a
   stack at the centre and unwinds 0.6 rad; cards fade in one after another.
   It drifts once round every 40s while on screen (rAF loop gated by an
@@ -100,10 +103,13 @@ to its end meeting it (1).
   fling.
 - **Trackpad:** a mostly horizontal wheel scroll spins the ring 0.004 rad/px
   and doesn't scroll the page.
+- **Explore button:** past 0.78 (ring open, word in) it comes in: blur 4px → 0,
+  8px rise, opacity, 500ms house curve; scrolling back reverses it. Hidden, it
+  takes no pointer events, but tabbing to it shows it.
 - `CustomCursor` shows "Drag" over the ring.
 
 Reduced motion: one screen tall, not pinned, ring drawn once and still, word
-already in. Dragging still spins and tilts it, without the fling.
+and Explore button already in. Dragging still spins and tilts it, without the fling.
 
 ## FloatingNav
 
